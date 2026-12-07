@@ -1,0 +1,44 @@
+Depois de compilar sem erros, siga estes passos.
+
+1. Prepare a placa
+
+Conecte o cabo USB (o da porta USB-Blaster da DE1) ao computador.
+Ligue a fonte de energia e o botão de power da placa.
+Coloque a chave RUN/PROG da placa na posição RUN, que é o modo para JTAG.
+
+2. Abra o Programmer
+No Quartus: Tools → Programmer.
+
+3. Configure o hardware
+
+Clique em Hardware Setup... (canto superior esquerdo).
+Na aba Hardware Settings, dê dois cliques em USB-Blaster para ele aparecer em Currently selected hardware.
+Feche a janela.
+Em Mode, deixe JTAG.
+
+4. Selecione o arquivo
+
+Na lista, deve aparecer o arquivo bombom01.sof (na pasta output_files do projeto).
+Se a lista estiver vazia, clique em Add File... e escolha o .sof.
+Marque a caixa Program/Configure.
+
+5. Grave
+Clique em Start. A barra Progress deve chegar a 100% (Successful). A partir daí a placa já roda o seu circuito.
+
+6. Teste
+Use as chaves SW e os botões KEY conforme a pinagem:
+
+SW0–SW2: produto
+SW3–SW7: estoque
+SW8–SW9: valor da moeda
+KEY1: inserir moeda
+KEY2: confirmar
+KEY3: desistir
+KEY0: reset
+
+Se algo der errado
+
+USB-Blaster não aparece / "No Hardware": instale o driver. No Gerenciador de Dispositivos, o dispositivo aparece com aviso amarelo. Clique com o botão direito, Atualizar driver, e aponte para a pasta quartus\drivers\usb-blaster da instalação. Teste também outra porta USB e desligue/ligue a placa.
+Aparece só "Auto Detect" ou o chip não é reconhecido: clique em Auto Detect no Programmer. Deve aparecer o EP2C20.
+Não existe o arquivo .sof: a compilação não terminou ou deu erro. Rode Processing → Start Compilation de novo.
+A placa não responde como esperado: o JTAG se perde ao desligar a placa, então grave de novo a cada vez que ligar. Se funcionar mas o comportamento estiver estranho, a causa mais provável é a lógica invertida dos botões e displays (ativos em nível baixo).
